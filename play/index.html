@@ -118,8 +118,8 @@
       script.onload = async () => {
         // SPLIT-DATA（Tools/WebSite/split-data.py が書く）：GitHub Pagesのファイル上限に合わせた分割データを、
         // 元のgzipバイト列へ戻す。2回目からはブラウザに保存した分を使い（Cache Storage）、取得量を進捗バーに出す。
-        const dataParts = [["WebGL.data.part1.unityweb",67108864],["WebGL.data.part2.unityweb",67108864],["WebGL.data.part3.unityweb",28871292]];
-        const dataVersion = "843e8efa3b431929";
+        const dataParts = [["WebGL.data.part1.unityweb",38137608]];
+        const dataVersion = "0e79047413ccdd03";
         const dataTotal = dataParts.reduce((sum, part) => sum + part[1], 0);
         const dataBar = document.querySelector("#unity-progress-bar-full");
         let dataLoaded = 0, dataObjectUrl;
@@ -155,8 +155,6 @@
           return;
         }
         // SPLIT-DATA-END
-
-
 
         createUnityInstance(canvas, config, (progress) => {
           document.querySelector("#unity-progress-bar-full").style.width = (80 + 20 * progress) + "%";
